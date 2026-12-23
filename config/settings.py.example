@@ -20,12 +20,7 @@ SHOW_IMAGES = False
 # --- 翻译选项 ---
 TARGET_LANGUAGE = 'en'
 
-# --- Email Configuration ---
-SMTP_SERVER = "smtp.gmail.com"
-SMTP_PORT = 465  # SSL Port
-SENDER_EMAIL = "your_email@gmail.com"  # 您的 Gmail 地址
-SENDER_PASSWORD = "your_app_password" # 16位应用专用密码
-RECEIVER_EMAILS = ["your_email@gmail.com"] # 接收报告的邮箱 list
+# 邮件功能已移除，无需邮箱配置。
 
 # --- Strategy Configuration / 策略参数配置 ---
 STRATEGY_CONFIG = {

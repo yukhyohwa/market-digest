@@ -9,9 +9,9 @@ echo.
 
 :: Prefer the known Python installation, then use PATH as a fallback.
 if exist "C:\ProgramData\miniconda3\python.exe" (
-    "C:\ProgramData\miniconda3\python.exe" main.py --mail
+    "C:\ProgramData\miniconda3\python.exe" main.py
 ) else (
-    python main.py --mail
+    python main.py
 )
 
 if errorlevel 1 (

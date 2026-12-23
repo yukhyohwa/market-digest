@@ -7,9 +7,9 @@ echo [%date% %time%] Starting Automated Market Digest...
 
 :: Prefer the known Python installation, then use PATH as a fallback.
 if exist "C:\ProgramData\miniconda3\python.exe" (
-    "C:\ProgramData\miniconda3\python.exe" main.py --mail >> output\task_scheduler_log.txt 2>&1
+    "C:\ProgramData\miniconda3\python.exe" main.py >> output\task_scheduler_log.txt 2>&1
 ) else (
-    python main.py --mail >> output\task_scheduler_log.txt 2>&1
+    python main.py >> output\task_scheduler_log.txt 2>&1
 )
 
 set "TASK_EXIT_CODE=%errorlevel%"

@@ -1,10 +1,8 @@
 import os
 import time
-import argparse
 
 from app.core.db import init_db
 from app.core.unified_reporter import generate_unified_report
-from app.core.mailer import send_report_email
 
 # Market collectors only
 from app.collectors.bond_issuance import main as run_bond_issuance
@@ -59,10 +57,6 @@ def cleanup_old_output(days=14):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Market Digest")
-    parser.add_argument("--mail", action="store_true", help="Send the market report by email")
-    args = parser.parse_args()
-
     start_time = time.time()
     print("===========================================")
     print("=== Global Market Digest ===")
@@ -73,9 +67,6 @@ def main():
     report_path = generate_unified_report(include_arb=True)
     if report_path:
         print(f"[OK] Report generated: {report_path}")
-        if args.mail:
-            send_report_email(report_path)
-            print("[SUCCESS] Email sent successfully.")
     else:
         print("[FAIL] Failed to generate report.")
     print(f"\nTotal Time: {time.time() - start_time:.2f} seconds")

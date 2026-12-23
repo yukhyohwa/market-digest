@@ -2,7 +2,9 @@
 
 个人市场行情监控工具：**Python 采集 + SQLite 存储 + Material 3 风格 PWA**。
 
-包含两种使用形态：**电脑管理端**（可管理、打开时实时采集）与**手机快照版**（Cloudflare Workers 托管、带密码、可安装 PWA、电脑不用开机）。原有的 **Markdown 报告 + 邮件** 流程保留不变。
+包含两种使用形态：**电脑管理端**（可管理、打开时实时采集）与**手机快照版**（Cloudflare Workers 托管、带密码、可安装 PWA、电脑不用开机）。
+
+> 邮件功能已移除（PWA 取代邮件报告），`mailer.py`、SMTP/邮箱配置与应用密码均已删除；`main.py` 仍保留数据采集与 Markdown 报告生成（不发送邮件）。
 
 ## 两种使用方式
 
@@ -79,7 +81,7 @@ scripts\publish_static.bat
 | 任务 | 作用 |
 |---|---|
 | `MarketDigest-Publish-0630 / 0930 / 1430 / 1730 / 2230` | 每天 5 次：采集 + 导出 + 发布到 workers.dev |
-| 原邮件任务（`scripts\run_task.bat`） | `main.py --mail` 每日邮件报告（保留） |
+| `scripts\run_task.bat`（可选） | `main.py` 每日采集 + 生成 Markdown 报告（**不发邮件**） |
 
 修改时间/频率：`taskschd.msc` → 双击任务 → 触发器；手动立即发布：运行 `scripts\publish_static.bat`。
 
