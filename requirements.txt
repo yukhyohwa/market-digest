@@ -1,0 +1,13 @@
+feedparser
+deep-translator
+tqdm
+requests
+beautifulsoup4
+yfinance
+python-dotenv
+curl_cffi
+markdown
+matplotlib
+fastapi
+uvicorn
+python-multipart

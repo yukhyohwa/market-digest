@@ -1,0 +1,28 @@
+# Ignore .env file
+.env
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore VSCode and other editor/IDE configuration files
+.vscode/
+.idea/
+output/
+data/
+
+# Ignore local config
+config/settings.py
+config/categories.json
+*.db
+
+# TWA signing keystore (private key, never commit)
+android/
+
+# Wrangler local state
+.wrangler/
+
+# Generated static export / Worker public assets (rebuilt on publish)
+site/
+worker/public/
+

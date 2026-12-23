@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Market Digest</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="lib/echarts.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="app-header">
+    <div class="header-row">
+      <h1>Market Digest</h1>
+      <span id="today-date"></span>
+      <button id="btn-refresh" title="刷新数据">🔄</button>
+      <button id="btn-settings" title="设置">
+        <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65c-.03-.24-.24-.42-.49-.42h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.08-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+      </button>
+    </div>
+    <div class="header-sub">数据更新于 <span class="updated-at">未采集</span></div>
+  </header>
+
+  <main>
+    <!-- ① 首页：今日要点 + 行情速览 + 模块入口 -->
+    <section id="page-home" class="page active">
+      <div class="card">
+        <h2>今日要点</h2>
+        <ul id="highlights" class="highlights"></ul>
+      </div>
+      <div class="card">
+        <h2>行情速览 <span class="more" data-tab="market">查看全部 ›</span></h2>
+        <div id="quick-glance"></div>
+      </div>
+      <div class="card link-card" data-tab="funds">
+        <span>QDII 基金</span><span id="funds-brief" class="brief"></span><span class="chev">›</span>
+      </div>
+      <div class="card link-card" data-tab="calendar">
+        <span>本周事件</span><span id="calendar-brief" class="brief"></span><span class="chev">›</span>
+      </div>
+    </section>
+
+    <!-- ② 行情：指数 / 商品 / 外汇·利率 -->
+    <section id="page-market" class="page">
+      <div class="seg" id="market-cats">
+        <button data-cat="indices" class="active">指数</button>
+        <button data-cat="commodities">商品</button>
+        <button data-cat="forex">外汇·利率</button>
+      </div>
+      <div class="card">
+        <div class="sym-head">
+          <div>
+            <div id="sym-name" class="sym-name"></div>
+            <div id="sym-val" class="sym-val"></div>
+          </div>
+          <div id="sym-pct" class="sym-pct"></div>
+        </div>
+        <div id="chart"></div>
+        <div class="range-bar" id="range-bar">
+          <button data-range="30" class="active">1月</button>
+          <button data-range="90">3月</button>
+          <button data-range="180">6月</button>
+          <button data-range="365">1年</button>
+        </div>
+        <div class="fresh">更新于 <span class="updated-at">--:--</span></div>
+      </div>
+      <div class="card" id="sym-list"></div>
+    </section>
+
+    <!-- ③ 个股监控：常规指标 + 可录入持仓成本 -->
+    <section id="page-stocks" class="page">
+      <div class="fresh">行情来自 Yahoo Finance · 持仓保存在本机服务端</div>
+      <div id="stock-list"></div>
+      <button id="btn-add-stock" class="btn-primary">＋ 添加股票 / 录入持仓</button>
+    </section>
+
+    <!-- ④ QDII 基金：变化优先，全量折叠 -->
+    <section id="page-funds" class="page">
+      <div class="card" id="funds-changed"></div>
+      <details class="card" id="funds-all-wrap">
+        <summary>全部基金（<span id="funds-count"></span>）</summary>
+        <div id="funds-all"></div>
+      </details>
+      <div class="fresh">更新于 <span class="updated-at">--:--</span> · 数据来源：天天基金</div>
+    </section>
+
+    <!-- ④ 经济日历：按天分组，已公布灰掉 -->
+    <section id="page-calendar" class="page">
+      <div id="calendar-list"></div>
+      <div class="fresh">均为北京时间 · 来源 Fair Economy · 重要事件请核对官方公告</div>
+    </section>
+    <!-- ⑥ 设置：备份导出 / 导入 + 存储信息 -->
+    <section id="page-settings" class="page">
+      <div class="card">
+        <h2>备份与恢复</h2>
+        <p class="settings-desc">备份包含：监控清单、持仓成本、全部行情历史（SQLite）。导入会覆盖当前数据，覆盖前自动留档现有备份。</p>
+        <div class="settings-actions">
+          <a class="btn-primary settings-btn" href="/api/backup/export" download>导出备份（zip）</a>
+          <button class="settings-btn outline" id="btn-import">导入备份</button>
+          <input type="file" id="import-file" accept=".zip" hidden>
+        </div>
+        <div id="import-status" class="fresh"></div>
+      </div>
+      <div class="card">
+        <h2>存储信息</h2>
+        <div id="system-info"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="tabbar">
+    <button data-tab="home" class="active">
+      <span class="tab-pill"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6 10v10h4v-6h4v6h4V10"/></svg></span>
+      <span class="tab-label">首页</span>
+    </button>
+    <button data-tab="market">
+      <span class="tab-pill"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+      <span class="tab-label">行情</span>
+    </button>
+    <button data-tab="stocks">
+      <span class="tab-pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+      <span class="tab-label">个股</span>
+    </button>
+    <button data-tab="funds">
+      <span class="tab-pill"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M4 10h16M6 10v7M12 10v7M18 10v7M3 20h18"/></svg></span>
+      <span class="tab-label">基金</span>
+    </button>
+    <button data-tab="calendar">
+      <span class="tab-pill"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 6h16v14H4zM4 10h16"/></svg></span>
+      <span class="tab-label">日历</span>
+    </button>
+  </nav>
+</div>
+<!-- 个股：添加 / 编辑持仓 弹窗 -->
+<div id="stock-modal" class="modal-mask">
+  <div class="modal card">
+    <h2 id="stock-modal-title">添加股票</h2>
+    <label>股票代码<input id="f-code" placeholder="如 NVDA / 600519" autocomplete="off"></label>
+    <label>名称<input id="f-name" placeholder="如 英伟达（可空，默认用代码）" autocomplete="off"></label>
+    <label>持仓成本价（可空）<input id="f-cost" type="number" step="any" min="0" placeholder="不填 = 仅关注行情"></label>
+    <label>持仓股数（可空）<input id="f-shares" type="number" step="any" min="0" placeholder="填成本时建议一起填"></label>
+    <div class="modal-btns">
+      <button id="f-cancel">取消</button>
+      <button id="f-save" class="btn-primary">保存</button>
+    </div>
+  </div>
+</div>
+<!-- 通用管理弹窗：添加 指数/商品/外汇标的 或 监控基金 -->
+<div id="manage-modal" class="modal-mask">
+  <div class="modal card">
+    <h2 id="m-title">添加</h2>
+    <label>代码 / 标识<input id="m-code" autocomplete="off" placeholder="如 DAX / 017641"></label>
+    <label>名称<input id="m-name" autocomplete="off" placeholder="如 德国DAX / 基金名称"></label>
+    <label id="m-extra-label">单位（可空）<input id="m-extra" autocomplete="off"></label>
+    <label id="m-status-label">状态
+      <select id="m-status">
+        <option value="open">开放申购</option>
+        <option value="limit">限额</option>
+        <option value="halt">暂停申购</option>
+      </select>
+    </label>
+    <div class="modal-btns">
+      <button id="m-cancel">取消</button>
+      <button id="m-save" class="btn-primary">保存</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="api.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(function (e) { console.warn('SW 注册失败', e); });
+  }
+</script>
+</body>
+</html>

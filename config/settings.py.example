@@ -1,0 +1,35 @@
+# config.py
+import os
+
+# --- RSS 源列表 ---
+RSS_FEEDS = [
+    "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "https://cn.nytimes.com/rss/", 
+    "https://www.lefigaro.fr/rss/figaro_actualites.xml",
+    "https://plink.anyfeeder.com/bbc/world"
+]
+
+# --- 屏蔽词列表 ---
+BLOCKED_KEYWORDS = [
+    "曲棍球", "AFCON", "Falun Gong"
+]
+
+# --- 渲染选项 ---
+SHOW_IMAGES = False
+
+# --- 翻译选项 ---
+TARGET_LANGUAGE = 'en'
+
+# --- Email Configuration ---
+SMTP_SERVER = "smtp.gmail.com"
+SMTP_PORT = 465  # SSL Port
+SENDER_EMAIL = "your_email@gmail.com"  # 您的 Gmail 地址
+SENDER_PASSWORD = "your_app_password" # 16位应用专用密码
+RECEIVER_EMAILS = ["your_email@gmail.com"] # 接收报告的邮箱 list
+
+# --- Strategy Configuration / 策略参数配置 ---
+STRATEGY_CONFIG = {
+    'otc_funds': {
+        'codes': [],
+    },
+}

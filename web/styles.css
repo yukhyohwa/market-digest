@@ -1,0 +1,279 @@
+/* Market Digest — Google Material 3 (Material You) 深色风格
+   大圆角无边框卡片 · Google 蓝主色 · 药丸选中态 · 绿涨红跌（Google 色板） */
+:root {
+  --bg: #131314;            /* Google 深色背景 */
+  --card: #1e1f20;          /* surface container */
+  --card-2: #282a2c;        /* 更高分层 */
+  --border: #3c4043;        /* 仅必要处使用，尽量靠色阶分层 */
+  --text: #e3e3e3;
+  --muted: #9aa0a6;
+  --up: #81c995;            /* Google 绿：涨 */
+  --down: #f28b82;          /* Google 红：跌 */
+  --accent: #a8c7fa;        /* Google 蓝（深色主色） */
+  --accent-dim: #33415c;    /* 药丸选中背景 */
+  --on-accent: #062e6f;     /* 填充按钮文字 */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Google Sans", Roboto, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: .1px;
+}
+#app { max-width: 480px; margin: 0 auto; padding: 0 16px 92px; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+button { font-family: inherit; }
+
+/* 顶栏：大标题 + 圆形图标按钮 */
+#app-header { padding: 22px 4px 10px; }
+.header-row { display: flex; align-items: center; gap: 10px; }
+.header-row h1 { font-size: 28px; font-weight: 500; letter-spacing: -.3px; }
+#today-date { color: var(--muted); font-size: 13px; margin-left: auto; }
+#btn-refresh {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: transparent; border: none; color: var(--accent);
+  font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+#btn-refresh:hover { background: var(--card-2); }
+#btn-refresh.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.header-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+/* 卡片：20px 大圆角、无边框、靠色阶分层 */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn .18s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.card {
+  background: var(--card);
+  border: none;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-top: 14px;
+}
+.card h2 { font-size: 16px; font-weight: 500; margin-bottom: 10px; }
+.more { float: right; font-size: 13px; color: var(--accent); font-weight: 500; cursor: pointer; }
+.fresh { color: var(--muted); font-size: 12px; margin-top: 12px; text-align: center; }
+
+/* 首页：要点与速览（列表项大间距、细分隔线靠色阶） */
+.highlights { list-style: none; }
+.highlights li { padding: 10px 0; display: flex; gap: 10px; align-items: flex-start; }
+.highlights li + li { border-top: 1px solid #2d2f31; }
+.highlights li[data-tab] { cursor: pointer; }
+.glance-row {
+  display: flex; align-items: center; padding: 12px 0; cursor: pointer;
+  border-radius: 12px;
+}
+.glance-row + .glance-row { border-top: 1px solid #2d2f31; }
+.glance-row:active { background: var(--card-2); }
+.g-name { flex: 1; }
+.g-val { font-variant-numeric: tabular-nums; margin-right: 12px; color: var(--text); }
+.g-pct { font-variant-numeric: tabular-nums; min-width: 68px; text-align: right; font-weight: 500; }
+.link-card { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; }
+.link-card .brief { color: var(--muted); font-size: 12px; margin-left: auto; font-weight: 400; }
+.chev { color: var(--muted); }
+
+/* 底部导航：Material 3 Navigation Bar，选中项药丸背景 */
+#tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--card);
+  display: flex; justify-content: center;
+  padding: 8px 4px 10px;
+  border-top: none;
+}
+#tabbar button {
+  flex: 1; max-width: 96px; background: none; border: none; color: var(--muted);
+  cursor: pointer; text-align: center; padding: 2px 0;
+}
+.tab-pill {
+  width: 54px; height: 30px; margin: 0 auto 3px;
+  border-radius: 15px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s;
+}
+.tab-pill svg {
+  width: 22px; height: 22px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.tab-label { font-size: 11px; }
+#tabbar button.active { color: var(--accent); }
+#tabbar button.active .tab-pill { background: var(--accent-dim); color: var(--accent); }
+
+/* Toast：药丸形浮层 */
+#toast {
+  position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%);
+  background: var(--card-2); color: var(--text);
+  border: none; border-radius: 20px; padding: 10px 20px; font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+  opacity: 0; pointer-events: none; transition: opacity .25s; white-space: nowrap;
+  max-width: 92vw; text-overflow: ellipsis; overflow: hidden; z-index: 100;
+}
+#toast.show { opacity: 1; }
+
+/* 行情页：M3 Segmented Button */
+.seg { display: flex; margin-top: 16px; background: var(--card); border-radius: 22px; padding: 4px; }
+.seg button {
+  flex: 1; background: none; border: none; color: var(--muted);
+  border-radius: 18px; padding: 8px 0; font-size: 13px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.seg button.active { color: var(--accent); background: var(--accent-dim); font-weight: 500; }
+.sym-head { display: flex; align-items: flex-end; justify-content: space-between; }
+.sym-name { color: var(--muted); font-size: 13px; }
+.sym-val { font-size: 30px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.sym-pct { font-size: 16px; font-weight: 500; }
+#chart { height: 220px; margin-top: 8px; }
+.range-bar { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+.range-bar button {
+  background: none; border: none; color: var(--muted);
+  border-radius: 14px; padding: 4px 16px; font-size: 12px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.range-bar button.active { color: var(--accent); background: var(--accent-dim); }
+.sym-row {
+  display: flex; align-items: center; padding: 12px 8px;
+  cursor: pointer; border-radius: 12px;
+}
+.sym-row + .sym-row { border-top: 1px solid #2d2f31; }
+.sym-row.current { background: var(--accent-dim); }
+.sym-row.current .g-name { color: var(--accent); }
+
+/* 基金页 */
+.fund-change { border-left: 3px solid var(--down); padding-left: 12px; }
+.fund-change .quota { color: var(--down); font-weight: 500; }
+.fund-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+.fund-table th, .fund-table td { padding: 10px 6px; text-align: left; }
+.fund-table tr + tr { border-top: 1px solid #2d2f31; }
+.fund-table th { color: var(--muted); font-weight: 500; }
+.fund-table td.code { color: var(--muted); font-variant-numeric: tabular-nums; }
+details.card summary { cursor: pointer; color: var(--muted); font-weight: 500; }
+.tag { display: inline-block; font-size: 11px; border-radius: 6px; padding: 1px 8px; }
+.tag.halt { background: rgba(242,139,130,.16); color: var(--down); }
+.tag.limit { background: rgba(253,214,99,.16); color: #fdd663; }
+.tag.open { background: rgba(129,201,149,.16); color: var(--up); }
+
+/* 日历页 */
+.cal-day { margin-top: 16px; }
+.cal-day-title { color: var(--muted); font-size: 13px; margin: 0 6px 6px; }
+.cal-day.today .cal-day-title { color: var(--accent); font-weight: 500; }
+.cal-event { display: flex; gap: 10px; padding: 12px 0; }
+.cal-event + .cal-event { border-top: 1px solid #2d2f31; }
+.cal-event.done { opacity: .38; }
+.cal-time { min-width: 44px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.cal-title { flex: 1; }
+.cal-nums { color: var(--muted); font-size: 12px; }
+.impact-high { color: var(--down); font-weight: 500; }
+.impact-med { color: #fdd663; }
+.region { font-size: 11px; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0 5px; }
+
+/* 个股页 */
+#btn-add-stock { width: 100%; margin-top: 16px; padding: 12px 0; }
+.stock-card .stock-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.stock-name { font-size: 16px; font-weight: 500; }
+.stock-code { display: block; color: var(--muted); font-size: 12px; }
+.stock-quote { text-align: right; }
+.stock-price { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.position-box {
+  display: flex; justify-content: space-between; gap: 8px;
+  background: var(--card-2); border: none; border-radius: 14px;
+  padding: 10px 12px; margin-top: 12px; font-size: 12px;
+}
+.position-box span { color: var(--muted); display: block; }
+.position-box b { font-variant-numeric: tabular-nums; font-weight: 500; }
+.no-position { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.stock-actions { display: flex; gap: 10px; margin-top: 12px; }
+.stock-actions button {
+  background: none; border: none; color: var(--accent);
+  border-radius: 14px; padding: 4px 14px; font-size: 12px; cursor: pointer;
+  transition: background .2s;
+}
+.stock-actions button:hover { background: var(--card-2); }
+.stock-actions button[data-del] { color: var(--muted); }
+.btn-primary {
+  background: var(--accent); color: var(--on-accent); border: none;
+  border-radius: 22px; padding: 8px 22px; font-size: 14px; font-weight: 500; cursor: pointer;
+}
+
+/* 弹窗：M3 Dialog，28px 圆角 */
+.modal-mask {
+  position: fixed; inset: 0; background: rgba(0,0,0,.55);
+  display: none; align-items: center; justify-content: center; z-index: 99;
+}
+.modal-mask.open { display: flex; }
+.modal { width: 90%; max-width: 360px; background: var(--card-2); border-radius: 28px; padding: 22px; }
+.modal h2 { margin-bottom: 14px; font-size: 18px; font-weight: 500; }
+.modal label { display: block; color: var(--muted); font-size: 12px; margin-top: 12px; }
+.modal input, .modal select {
+  width: 100%; margin-top: 6px; padding: 10px 12px; font-size: 14px;
+  background: var(--card); color: var(--text); border: 1px solid transparent; border-radius: 10px;
+  outline: none;
+}
+.modal input:focus, .modal select:focus { border-color: var(--accent); }
+.modal input:disabled { opacity: .5; }
+.modal-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.modal-btns #f-cancel, .modal-btns #m-cancel {
+  background: none; border: none; color: var(--accent);
+  border-radius: 18px; padding: 8px 18px; cursor: pointer;
+}
+
+/* 清单管理 */
+.list-head {
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--muted); font-size: 12px; margin-bottom: 8px;
+}
+.mini-btn {
+  background: none; border: none; color: var(--accent);
+  border-radius: 14px; padding: 3px 14px; font-size: 12px; cursor: pointer;
+}
+.mini-btn:hover { background: var(--card-2); }
+.mini-add {
+  width: 100%; margin-top: 12px; padding: 10px 0; font-size: 13px; cursor: pointer;
+  background: none; border: 1px dashed var(--border); color: var(--muted); border-radius: 14px;
+}
+.mini-add:hover { color: var(--accent); border-color: var(--accent); }
+.del-btn {
+  background: none; border: none; color: var(--down); font-size: 14px;
+  cursor: pointer; padding: 0 4px; margin-left: 8px;
+}
+
+/* 设置页 */
+#btn-settings {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: transparent; border: none; color: var(--accent);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+#btn-settings:hover { background: var(--card-2); }
+#btn-settings svg { width: 22px; height: 22px; fill: currentColor; }
+.settings-desc { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+.settings-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.settings-btn {
+  display: inline-block; text-decoration: none; text-align: center;
+  border-radius: 22px; padding: 10px 20px; font-size: 14px; font-weight: 500; cursor: pointer;
+}
+.settings-btn.outline {
+  background: none; border: 1px solid var(--accent); color: var(--accent);
+}
+#system-info .info-row {
+  display: flex; justify-content: space-between; padding: 8px 0;
+  border-bottom: 1px solid #2d2f31; font-size: 13px;
+}
+#system-info .info-row:last-child { border-bottom: none; }
+#system-info .info-row span:first-child { color: var(--muted); }
+#system-info .info-path { font-size: 11px; color: var(--muted); word-break: break-all; margin-top: 8px; }
+
+/* 静态托管版（Cloudflare Pages）：只读，隐藏管理与备份操作入口 */
+.static-mode .mini-btn,
+.static-mode .mini-add,
+.static-mode .del-btn,
+.static-mode #btn-add-stock,
+.static-mode .stock-actions,
+.static-mode .settings-actions { display: none !important; }
+
+
+
+

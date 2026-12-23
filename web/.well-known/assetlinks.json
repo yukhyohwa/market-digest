@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "dev.pages.market_digest_ez8.twa",
+        "sha256_cert_fingerprints": ["E8:B7:73:B7:F7:EA:97:D2:0F:69:DE:E4:1E:70:4E:D5:EC:06:EC:DA:F6:BA:7C:0D:CD:3B:BC:FF:D4:14:A8:8A"]
+      }
+    }]

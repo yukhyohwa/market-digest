@@ -1,0 +1,12 @@
+name = "market-digest"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Static assets are served from ./public; the Worker adds a password gate
+# before returning them (env.ASSETS.fetch).
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# Run the Worker (password gate) BEFORE serving any static asset;
+# otherwise asset-first routing would bypass the password check entirely.
+run_worker_first = true
