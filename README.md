@@ -94,7 +94,7 @@ market-digest/
 ├── app/
 │   ├── collectors/             # 原采集器 + price_series.py（行情序列采集）
 │   └── core/                   # db / mailer / reporters
-├── config/settings.py          # 策略参数与 QDII 清单（原始配置）
+├── config/settings.py          # 策略参数与 QDII 清单（原始配置，不入库，自行维护）
 ├── web/                        # PWA 前端（Material 3）
 │   ├── index.html / app.js / api.js / styles.css
 │   ├── manifest.webmanifest / sw.js / icons/
@@ -125,4 +125,4 @@ market-digest/
 - **服务进程**：管理端建议用 WMI/独立进程启动，避免被命令超时连坐终止；采集需 `matplotlib.use('Agg')`（后台线程防崩溃）。
 - 市场数据来自第三方服务，可能延迟、不完整或不可用；本项目仅供研究参考，不构成投资建议。
 
-原邮件版文档见 [README.legacy.md](README.legacy.md)。
+
