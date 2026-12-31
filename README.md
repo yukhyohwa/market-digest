@@ -19,8 +19,7 @@
 
 ### 依赖
 
-- Python 3.11+（本机使用 `C:\ProgramData\miniconda3\python.exe`，与采集器同环境）
-- `pip install -r requirements.txt`（`yfinance`、`matplotlib`、`fastapi`、`uvicorn`、`python-multipart` 等）
+- 安装 Microsoft Store 的 Python 3.13 后，运行 `scripts\update_env.bat` 创建项目的 `.venv` 并安装依赖。手动采集、定时任务、Web 和发布脚本共用该环境。
 - Node.js + [wrangler](https://developers.cloudflare.com/workers/wrangler/)（手机端发布）：`npm install -g wrangler`
 
 ### ① 电脑管理端

@@ -5,12 +5,7 @@ if not exist output mkdir output
 
 echo [%date% %time%] Starting Automated Market Digest...
 
-:: Prefer the known Python installation, then use PATH as a fallback.
-if exist "C:\ProgramData\miniconda3\python.exe" (
-    "C:\ProgramData\miniconda3\python.exe" main.py >> output\task_scheduler_log.txt 2>&1
-) else (
-    python main.py >> output\task_scheduler_log.txt 2>&1
-)
+".venv\Scripts\python.exe" -B main.py >> output\task_scheduler_log.txt 2>&1
 
 set "TASK_EXIT_CODE=%errorlevel%"
 if not "%TASK_EXIT_CODE%"=="0" (
